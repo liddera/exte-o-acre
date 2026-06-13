@@ -1,0 +1,27 @@
+{
+   "action": {
+      "default_popup": "popup.html",
+      "default_title": "SEFAZ Acre Pro - Local"
+   },
+   "author": "Eliabe Lira",
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [ {
+      "js": [ "content.js" ],
+      "matches": [ "*://sefazonline.ac.gov.br/sefazonline/*" ],
+      "run_at": "document_idle"
+   } ],
+   "description": "Baixe os XMLs de notas fiscais da SEFAZ/AC de forma automática e organizada. Versão Local.",
+   "host_permissions": [ "*://sefazonline.ac.gov.br/sefazonline/*" ],
+   "icons": {
+      "128": "icon128.png",
+      "16": "icon16.png",
+      "48": "icon48.png"
+   },
+   "manifest_version": 3,
+   "name": "SEFAZ Acre Pro - Local",
+   "permissions": [ "downloads", "storage", "notifications" ],
+   "short_name": "SEFAZ Acre XML",
+   "version": "3.6"
+}

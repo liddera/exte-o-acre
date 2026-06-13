@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEFAZ Acre Pro - Gerenciamento de Equipe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .card h2 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        input[type="email"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .member-list {
+            list-style: none;
+        }
+        
+        .member-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .member-email {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .member-role {
+            background: #e7f3ff;
+            color: #0066cc;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .remove-btn:hover {
+            background: #c82333;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeeba;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👥 Gerenciamento de Equipe</h1>
+        <p class="subtitle">SEFAZ Acre Pro - Plano Escritório</p>
+        
+        <div id="alert" class="alert"></div>
+        
+        <!-- Login -->
+        <div id="login-section">
+            <div class="card">
+                <h2>Acesso ao Painel</h2>
+                <div class="input-group">
+                    <label for="owner-email">Email do Titular da Assinatura</label>
+                    <input type="email" id="owner-email" placeholder="seu@email.com">
+                </div>
+                <button onclick="login()">Acessar Painel</button>
+            </div>
+        </div>
+        
+        <!-- Dashboard -->
+        <div id="dashboard-section" style="display: none;">
+            <!-- Estatísticas -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-users">0</div>
+                    <div class="stat-label">Usuários Ativos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="available-slots">5</div>
+                    <div class="stat-label">Vagas Disponíveis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="max-users">5</div>
+                    <div class="stat-label">Vagas Totais</div>
+                </div>
+            </div>
+            
+            <!-- Adicionar Membro -->
+            <div class="card">
+                <h2>➕ Adicionar Novo Membro</h2>
+                <div class="input-group">
+                    <label for="new-member-email">Email do Membro</label>
+                    <input type="email" id="new-member-email" placeholder="membro@email.com">
+                </div>
+                <button onclick="addMember()" id="add-btn">Adicionar Membro</button>
+            </div>
+            
+            <!-- Lista de Membros -->
+            <div class="card">
+                <h2>📋 Membros da Equipe</h2>
+                <ul class="member-list" id="member-list">
+                    <!-- Preenchido dinamicamente -->
+                </ul>
+            </div>
+            
+            <button class="btn-secondary" onclick="logout()">Sair</button>
+        </div>
+    </div>
+    
+    <script>
+        // Configure aqui a URL do seu Cloudflare Worker
+        const API_URL = 'https://sefaz-acre-pro.eliabesmedia.workers.dev';
+        
+        let currentSession = {
+            ownerEmail: null,
+            customerId: null,
+            teamData: null
+        };
+        
+        function showAlert(message, type = 'success') {
+            const alert = document.getElementById('alert');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+        
+        async function login() {
+            const email = document.getElementById('owner-email').value.trim();
+            
+            if (!email) {
+                showAlert('Digite seu email', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/validate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                
+                const result = await response.json();
+                
+                if (!result.valid) {
+                    showAlert(result.message, 'error');
+                    return;
+                }
+                
+                // Verifica se é plano de equipe
+                if (!result.data.team || !result.data.team.isOwner) {
+                    showAlert('Apenas o titular de um Plano Escritório pode acessar este painel', 'warning');
+                    return;
+                }
+                
+                // Login bem-sucedido
+                currentSession.ownerEmail = email;
+                currentSession.customerId = result.data.customerId;
+                currentSession.teamData = result.data.team;
+                
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('dashboard-section').style.display = 'block';
+                
+                updateDashboard();
+                showAlert('Login realizado com sucesso!', 'success');
+                
+            } catch (error) {
+                showAlert(`Erro ao fazer login: ${error.message}`, 'error');
+            }
+        }
+        
+        function updateDashboard() {
+            const { teamData } = currentSession;
+            
+            if (!teamData) return;
+            
+            // Atualiza estatísticas
+            document.getElementById('total-users').textContent = teamData.currentUsers;
+            document.getElementById('available-slots').textContent = teamData.availableSlots;
+            document.getElementById('max-users').textContent = teamData.maxUsers;
+            
+            // Atualiza lista de membros
+            const memberList = document.getElementById('member-list');
+            memberList.innerHTML = '';
+            
+            // Adiciona o titular
+            const ownerItem = document.createElement('li');
+            ownerItem.className = 'member-item';
+            ownerItem.innerHTML = `
+                <div>
+                    <span class="member-email">${teamData.ownerEmail}</span>
+                    <span class="member-role">TITULAR</span>
+                </div>
+            `;
+            memberList.appendChild(ownerItem);
+            
+            // Adiciona os membros
+            if (teamData.members && teamData.members.length > 0) {
+                teamData.members.forEach(memberEmail => {
+                    const item = document.createElement('li');
+                    item.className = 'member-item';
+                    item.innerHTML = `
+                        <div>
+                            <span class="member-email">${memberEmail}</span>
+                            <span class="member-role" style="background: #f0f0f0; color: #666;">MEMBRO</span>
+                        </div>
+                        <button class="remove-btn" onclick="removeMember('${memberEmail}')">Remover</button>
+                    `;
+                    memberList.appendChild(item);
+                });
+            }
+            
+            // Estado vazio
+            if (teamData.members.length === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.innerHTML = `
+                    <p>Nenhum membro adicionado ainda.</p>
+                    <p style="margin-top: 10px; font-size: 14px;">Adicione membros usando o formulário acima.</p>
+                `;
+                memberList.appendChild(emptyState);
+            }
+        }
+        
+        async function addMember() {
+            const memberEmail = document.getElementById('new-member-email').value.trim();
+            
+            if (!memberEmail) {
+                showAlert('Digite o email do membro', 'error');
+                return;
+            }
+            
+            if (memberEmail === currentSession.ownerEmail) {
+                showAlert('Você já é o titular da assinatura', 'error');
+                return;
+            }
+            
+            if (currentSession.teamData.members.includes(memberEmail)) {
+                showAlert('Este email já está na equipe', 'warning');
+                return;
+            }
+            
+            if (currentSession.teamData.availableSlots <= 0) {
+                showAlert('Não há vagas disponíveis. Remova um membro primeiro.', 'warning');
+                return;
+            }
+            
+            const addBtn = document.getElementById('add-btn');
+            addBtn.disabled = true;
+            addBtn.innerHTML = '<span class="loading"></span> Adicionando...';
+            
+            try {
+                const response = await fetch(`${API_URL}/team/add-member`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customerId: currentSession.customerId,
+                        memberEmail: memberEmail
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentSession.teamData.members = result.members;
+                    currentSession.teamData.currentUsers++;
+                    currentSession.teamData.availableSlots--;
+                    
+                    updateDashboard();
+                    document.getElementById('new-member-email').value = '';
+                    showAlert(`${memberEmail} foi adicionado à equipe!`, 'success');
+                } else {
+                    showAlert(result.message, 'error');
+                }
+                
+            } catch (error) {
+                showAlert(`Erro ao adicionar membro: ${error.message}`, 'error');
+            } finally {
+                addBtn.disabled = false;
+                addBtn.textContent = 'Adicionar Membro';
+            }
+        }
+        
+        async function removeMember(memberEmail) {
+            if (!confirm(`Deseja realmente remover ${memberEmail} da equipe?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/team/remove-member`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customerId: currentSession.customerId,
+                        memberEmail: memberEmail
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentSession.teamData.members = result.members;
+                    currentSession.teamData.currentUsers--;
+                    currentSession.teamData.availableSlots++;
+                    
+                    updateDashboard();
+                    showAlert(`${memberEmail} foi removido da equipe`, 'success');
+                } else {
+                    showAlert(result.message, 'error');
+                }
+                
+            } catch (error) {
+                showAlert(`Erro ao remover membro: ${error.message}`, 'error');
+            }
+        }
+        
+        function logout() {
+            currentSession = {
+                ownerEmail: null,
+                customerId: null,
+                teamData: null
+            };
+            
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('owner-email').value = '';
+        }
+    </script>
+</body>
+</html>

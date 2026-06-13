@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEFAZ Acre Pro - Local</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d0f14;
+            --surface: #161920;
+            --surface2: #1e2229;
+            --surface3: #252b35;
+            --border: #2a3040;
+            --border2: #353d4d;
+            --accent: #00e5a0;
+            --accent2: #00b87a;
+            --accent-dim: #00e5a015;
+            --danger: #ff4d6d;
+            --danger-dim: #ff4d6d18;
+            --warn: #ffa94d;
+            --text: #e8eaf0;
+            --text2: #8891a4;
+            --text3: #4e5666;
+            --mono: 'Space Mono', monospace;
+            --sans: 'DM Sans', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { width: 380px; font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 480px; }
+
+        /* HEADER */
+        .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 20px 16px; display: flex; align-items: center; gap: 13px; position: relative; overflow: hidden; }
+        .header::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+        .header::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,229,160,.018) 3px, rgba(0,229,160,.018) 4px); pointer-events: none; }
+        .header-icon { width: 40px; height: 40px; background: var(--accent-dim); border: 1px solid var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .header-text h1 { font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .04em; color: var(--text); }
+        .header-text p { font-size: 11px; color: var(--text2); letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+        .header-badge { margin-left: auto; font-family: var(--mono); font-size: 9px; color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent); border-radius: 4px; padding: 3px 7px; letter-spacing: .06em; }
+
+        /* STATUS CARD */
+        .status-card { background: var(--surface2); border: 1px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 18px 20px 4px; display: flex; align-items: center; gap: 14px; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 8px var(--accent); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 0 4px var(--accent); } 50% { box-shadow: 0 0 12px var(--accent); } }
+        .status-text h3 { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+        .status-text p { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+        /* TABS */
+        .view-body { padding: 16px 20px; }
+        .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 16px; gap: 2px; }
+        .tab { flex: 1; padding: 9px 6px; border: none; background: transparent; cursor: pointer; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--text3); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .2s; }
+        .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+        .tab:hover:not(.active) { color: var(--text2); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeUp .2s ease; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* SETTINGS */
+        .setting-group { margin-bottom: 14px; }
+        .setting-group label { display: block; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--text2); margin-bottom: 6px; text-transform: uppercase; }
+        select, input[type="number"] { width: 100%; padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 7px; font-family: var(--sans); font-size: 13px; color: var(--text); transition: border-color .2s; -webkit-appearance: none; }
+        select:focus, input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; margin-bottom: 8px; cursor: pointer; transition: border-color .2s; }
+        .checkbox-group:hover { border-color: var(--border2); }
+        .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+        .checkbox-group label { font-size: 13px; color: var(--text); cursor: pointer; margin: 0; flex: 1; }
+        button#save-settings { width: 100%; padding: 11px 16px; background: var(--accent); color: #000; border: none; border-radius: 7px; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .04em; cursor: pointer; transition: all .2s; }
+        button#save-settings:hover { background: var(--accent2); transform: translateY(-1px); }
+
+        /* ABOUT */
+        .about-content { text-align: center; padding: 8px 0; }
+        .about-logo { width: 56px; height: 56px; background: var(--surface2); border: 1px solid var(--accent); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 12px; }
+        .about-content h2 { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; letter-spacing: .04em; }
+        .about-content p { font-size: 12px; color: var(--text2); line-height: 1.7; margin-bottom: 6px; max-width: 260px; margin-left: auto; margin-right: auto; }
+        .version-tag { font-family: var(--mono); font-size: 10px; color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent); border-radius: 4px; padding: 3px 9px; display: inline-block; letter-spacing: .06em; margin: 10px 0 18px; }
+        .about-divider { height: 1px; background: var(--border); margin: 16px 0; }
+        .dev-info { font-size: 11px; color: var(--text2); margin-bottom: 14px; }
+        .dev-info strong { color: var(--text); }
+        .social-links { display: flex; gap: 8px; justify-content: center; }
+        .social-link { padding: 7px 14px; text-decoration: none; border-radius: 6px; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .05em; display: inline-flex; align-items: center; gap: 6px; transition: all .2s; }
+        .social-link.linkedin { background: #0a66c215; color: #5ba4e3; border: 1px solid #0a66c240; }
+        .social-link.linkedin:hover { background: #0a66c230; transform: translateY(-1px); }
+        .social-link.instagram { background: #e1306c15; color: #e1306c; border: 1px solid #e1306c40; }
+        .social-link.instagram:hover { background: #e1306c25; transform: translateY(-1px); }
+
+        /* FEEDBACK */
+        .message { padding: 10px 13px; border-radius: 7px; margin-top: 12px; font-size: 12px; display: none; animation: fadeUp .25s ease; }
+        .message.success { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent); }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+        /* LOCAL BADGE */
+        .local-badge { background: #ffa94d18; border: 1px solid #ffa94d55; border-radius: 8px; padding: 10px 14px; margin: 0 20px 4px; display: flex; align-items: center; gap: 10px; }
+        .local-badge span { font-family: var(--mono); font-size: 10px; color: var(--warn); letter-spacing: .04em; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-icon">📦</div>
+        <div class="header-text"><h1>SEFAZ ACRE PRO</h1><p>Download Automático de XMLs</p></div>
+        <div class="header-badge">LOCAL</div>
+    </div>
+
+    <!-- Status sempre ativo -->
+    <div class="status-card">
+        <div class="status-dot"></div>
+        <div class="status-text">
+            <h3>MODO LOCAL ATIVO</h3>
+            <p>Sem necessidade de licença</p>
+        </div>
+    </div>
+
+    <!-- Aviso modo local -->
+    <div class="local-badge">
+        <span>🖥️ VERSÃO LOCAL · USO INTERNO</span>
+    </div>
+
+    <!-- Painel principal -->
+    <div class="view-body">
+        <div class="tabs">
+            <button class="tab active" data-tab="settings">⚙️ CONFIG</button>
+            <button class="tab" data-tab="about">ℹ️ SOBRE</button>
+        </div>
+
+        <!-- Settings -->
+        <div id="tab-settings" class="tab-content active">
+            <div class="setting-group">
+                <label for="download-speed">Velocidade de Download</label>
+                <select id="download-speed">
+                    <option value="fast">⚡ Rápido</option>
+                    <option value="normal" selected>🔄 Normal</option>
+                    <option value="conservative">🐌 Conservador</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label for="max-retries">Máximo de Tentativas</label>
+                <input type="number" id="max-retries" value="3" min="1" max="10">
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="auto-retry" checked>
+                <label for="auto-retry">Tentar novamente automaticamente</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="enable-notifications" checked>
+                <label for="enable-notifications">Ativar notificações</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="enable-sounds" checked>
+                <label for="enable-sounds">Ativar sons de conclusão</label>
+            </div>
+            <button id="save-settings">💾 SALVAR CONFIGURAÇÕES</button>
+            <div id="success-msg" class="message success"></div>
+        </div>
+
+        <!-- Sobre -->
+        <div id="tab-about" class="tab-content">
+            <div class="about-content">
+                <div class="about-logo">📦</div>
+                <h2>SEFAZ ACRE PRO</h2>
+                <div class="version-tag">VERSÃO LOCAL · SEM LICENÇA</div>
+                <p>Extensão para download automático de XMLs (NFe, NFCe e CTe) do portal da SEFAZ Acre.</p>
+                <p>Economize horas de trabalho com downloads automáticos e organização inteligente de pastas.</p>
+                <div class="about-divider"></div>
+                <p class="dev-info"><strong>👨‍💻 Desenvolvedor:</strong> Eliabe Leite<br>Analista Fiscal &amp; Desenvolvedor</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/eliabeleite/" target="_blank" class="social-link linkedin">🔗 LinkedIn</a>
+                    <a href="https://www.instagram.com/eliabe.leeite/" target="_blank" class="social-link instagram">📷 Instagram</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup-stripe.js"></script>
+</body>
+</html>
